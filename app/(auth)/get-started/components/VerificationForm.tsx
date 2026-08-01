@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { PrimaryBtn } from "@/app/components/ui/buttons";
 import { useEffect, useState } from "react";
@@ -8,6 +8,7 @@ import { supabase } from "@/utils/supabase/client";
 export default function VerificationForm({ email, onActionChange }: any) {
   const [emailLink, setEmailLink] = useState<"sent" | "expired">("sent");
   const [secondsLeft, setSecondsLeft] = useState(60);
+  const [sending, setSending] = useState(false);
 
   useEffect(() => {
     if (emailLink === "expired") return;
@@ -27,6 +28,19 @@ export default function VerificationForm({ email, onActionChange }: any) {
     return () => clearInterval(interval);
   }, [emailLink]);
 
+  const resend = async () => {
+    if (emailLink !== "expired") return;
+    setSending(true);
+    await supabase.auth.resend({
+      type: "signup",
+      email: email,
+      options: { emailRedirectTo: `${location.origin}/auth/callback` },
+    });
+    setSecondsLeft(60);
+    setSending(false);
+    setEmailLink("sent");
+  };
+
   return (
     <>
       <button
@@ -40,7 +54,8 @@ export default function VerificationForm({ email, onActionChange }: any) {
       </button>
       <h2 className="text-2xl font-bold">Silahkan membuka tautan verifikasi</h2>
       <p className="text-muted-darker text-sm">
-        Tautan verifikasi telah dikirim ke email <span className="text-brand">{email}</span>
+        Tautan verifikasi telah dikirim ke email{" "}
+        <span className="text-brand">{email}</span>
       </p>
       {emailLink === "expired" ? (
         <div className="text-muted-darker text-sm">Tidak menerima email?</div>
@@ -53,13 +68,8 @@ export default function VerificationForm({ email, onActionChange }: any) {
 
       <PrimaryBtn
         className="text-sm h-max w-full py-2 rounded-lg"
-        onClick={() => {
-          if (emailLink !== "expired") return;
-          setSecondsLeft(60);
-          supabase.auth.resend({ type: "signup", email: email });
-          setEmailLink("sent");
-        }}
-        disabled={emailLink !== "expired"}
+        onClick={resend}
+        disabled={emailLink !== "expired" || sending}
       >
         Kirim ulang
       </PrimaryBtn>

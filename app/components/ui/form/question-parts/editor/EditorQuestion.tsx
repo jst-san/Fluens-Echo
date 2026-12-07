@@ -69,15 +69,18 @@ export default function EditorQuestion({
               {q.attached?.image && (
                 <div className="relative w-full max-w-7/10 mx-auto group/img">
                   <img className="w-full" src={q.attached.image} />
-                  <button
-                    className="absolute inset-0 flex flex-col items-center justify-center bg-black/10 backdrop-blur-xs opacity-0 transition-opacity group-hover/img:opacity-100 group-hover/img:pointer-events-auto group-focus-within/img:opacity-100 group-focus-within/img:pointer-events-auto"
-                    onClick={() => updateQuestion(q.id, {attached: {...q.attached, image: undefined }})}
-                  >
-                    <LuX className="text-muted-darker/70 stroke-1" size={80} />
-                    <div className="text-sm text-center text-muted-darker/70">
-                      Hapus gambar
-                    </div>
-                  </button>
+                  <div className="absolute left-full top-0 flex flex-col gap-3 px-2">
+                    <button
+                      className="transition-colors hover:text-red-400 active:text-red-500"
+                      onClick={() =>
+                        updateQuestion(q.id, {
+                          attached: { ...q.attached, image: undefined },
+                        })
+                      }
+                    >
+                      <LuX className="text-inherit" size={16} />
+                    </button>
+                  </div>
                 </div>
               )}
               <Textarea

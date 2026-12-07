@@ -32,7 +32,7 @@ export default function QuestionSortButtons({
           className="text-muted-darker group-active/drag:text-brand"
         />
       </button>
-      <div className="absolute left-full top-1/2 -translate-y-1/2 z-50 bg-foreground p-1 flex flex-col gap-1 rounded-full border border-border opacity-0 pointer-events-none transition-all group-focus-within/sort:opacity-100 group-focus-within/sort:translate-x-1 group-focus-within/sort:pointer-events-auto">
+      <div className="absolute left-full top-0 z-50 bg-foreground p-1 flex flex-col gap-1 rounded-full border border-border opacity-0 pointer-events-none transition-all group-focus-within/sort:opacity-100 group-focus-within/sort:translate-x-1 group-focus-within/sort:pointer-events-auto">
         <button
           className="p-2 rounded-full hover:bg-muted-light active:bg-muted"
           onClick={(e) => {

@@ -92,8 +92,7 @@ export default function ContentSection() {
                   </div>
 
                   <div className="relative">
-                    {focused === "header" ? (
-                      <>
+                      <div hidden={focused !== "header"}>
                         <Textarea
                           ref={titleRef}
                           className="w-full text-3xl md:text-4xl font-bold tracking-tight mb-4 outline-none resize-none"
@@ -118,17 +117,15 @@ export default function ContentSection() {
                           placeholder="Deskripsi singkat (opsional)"
                           minRows={1}
                         />
-                      </>
-                    ) : (
-                      <>
+                      </div>
+                      <div hidden={focused === "header"}>
                         <div className="w-full text-3xl md:text-4xl font-bold tracking-tight mb-4">
                           {title}
                         </div>
                         <div className="w-full opacity-70 overflow-hidden">
                           <MarkdownRenderer content={description} />
                         </div>
-                      </>
-                    )}
+                      </div>
                   </div>
 
                   <div className="absolute -bottom-14 left-1/2 -translate-x-1/2 z-60 opacity-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 translate-y-2 transition-all duration-300 pointer-events-none group-focus-within:pointer-events-auto">

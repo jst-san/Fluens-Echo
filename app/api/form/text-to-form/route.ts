@@ -213,6 +213,8 @@ export async function POST(req: NextRequest) {
               - Jangan memindahkan isi stimulus ke field lain.
               - Jangan membuat versi yang lebih singkat.
               - Jangan melakukan parafrase.
+              - Hanya title dan opsi yang mendukung format markdown
+              - Gunakan format markdown untuk question.title dan form.description
               - Output harus mempertahankan seluruh informasi dari input 100%.
               
               VALIDASI SEBELUM MENGIRIM:
@@ -326,7 +328,7 @@ export async function POST(req: NextRequest) {
               ${extracted}
               `;
     const stream = await ai.models.generateContentStream({
-      model: "gemini-3.1-flash-lite",
+      model: "gemini-3.5-flash-lite",
       config: {
         responseMimeType: "application/json",
         responseSchema,

@@ -1,4 +1,5 @@
 import { NumberInput } from "@/app/components/ui/inputs";
+import MarkdownRenderer from "@/app/components/ui/MarkdownRenderer";
 import { Question, SubmissionQuestion } from "@/types/form";
 import { useState } from "react";
 import { LuCheck } from "react-icons/lu";
@@ -86,7 +87,9 @@ export default function GridResponses({
                     size={16}
                   />
                 )}
-                {r.title} : {r.cols.toString()}
+                <div className="grid">
+                <MarkdownRenderer content={r.title+" : "+r.cols.toString()} />
+                </div>
               </div>
             ))}
           </div>

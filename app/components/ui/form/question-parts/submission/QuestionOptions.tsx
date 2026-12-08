@@ -6,6 +6,7 @@ import { useFormSubmissionStore } from "@/stores/form-submission-store";
 import { QuestionType, SubmissionQuestion } from "@/types/form";
 import { useState } from "react";
 import { LuChevronDown } from "react-icons/lu";
+import MarkdownRenderer from "../../../MarkdownRenderer";
 
 export default function QuestionOptions(q: SubmissionQuestion) {
   const [openSelect, setOpenSelect] = useState(false);
@@ -33,7 +34,9 @@ export default function QuestionOptions(q: SubmissionQuestion) {
                   name={q.id}
                 />
                 <span className="flex-1 text-sm outline-none resize-none">
-                  {o.title}
+                  <div className="w-full max-w-full grid">
+                    <MarkdownRenderer content={o.title} />
+                  </div>
                 </span>
               </OptionLabel>
             );

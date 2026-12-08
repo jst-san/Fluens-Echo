@@ -21,6 +21,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { PrimaryBtn } from "@/app/components/ui/buttons";
+import MarkdownRenderer from "@/app/components/ui/MarkdownRenderer";
 
 export default function ContentSection() {
   const { activeTab } = useContext(TabContext);
@@ -87,35 +88,47 @@ export default function ContentSection() {
                   tabIndex={1}
                 >
                   <div className="absolute inset-0 rounded-4xl overflow-hidden">
-
-                  <div className="absolute -top-30 -right-30 w-60 h-60 rounded-full bg-[radial-gradient(circle,rgba(22,139,255,0.15),transparent)]"></div>
+                    <div className="absolute -top-30 -right-30 w-60 h-60 rounded-full bg-[radial-gradient(circle,rgba(22,139,255,0.15),transparent)]"></div>
                   </div>
 
                   <div className="relative">
-                    <Textarea
-                      ref={titleRef}
-                      className="w-full text-3xl md:text-4xl font-bold tracking-tight mb-4 outline-none resize-none"
-                      minRows={1}
-                      defaultValue={title}
-                      onBlur={(e) => {
-                        let v = e.target.value.trim();
-                        if (!v) v = "Formulir Tanpa Judul";
-                        updateForm({
-                          title: v,
-                        });
-                        e.target.value = v;
-                      }}
-                    />
-                    <Textarea
-                      ref={descriptionRef}
-                      className="w-full text-lg text-muted-darker leading-[1.8] overflow-hidden outline-none resize-none"
-                      defaultValue={description}
-                      onBlur={(e) =>
-                        updateForm({ description: e.target.value })
-                      }
-                      placeholder="Deskripsi singkat (opsional)"
-                      minRows={1}
-                    />
+                    {focused === "header" ? (
+                      <>
+                        <Textarea
+                          ref={titleRef}
+                          className="w-full text-3xl md:text-4xl font-bold tracking-tight mb-4 outline-none resize-none"
+                          minRows={1}
+                          defaultValue={title}
+                          onBlur={(e) => {
+                            let v = e.target.value.trim();
+                            if (!v) v = "Formulir Tanpa Judul";
+                            updateForm({
+                              title: v,
+                            });
+                            e.target.value = v;
+                          }}
+                        />
+                        <Textarea
+                          ref={descriptionRef}
+                          className="w-full opacity-70 overflow-hidden outline-none resize-none"
+                          defaultValue={description}
+                          onBlur={(e) =>
+                            updateForm({ description: e.target.value })
+                          }
+                          placeholder="Deskripsi singkat (opsional)"
+                          minRows={1}
+                        />
+                      </>
+                    ) : (
+                      <>
+                        <div className="w-full text-3xl md:text-4xl font-bold tracking-tight mb-4">
+                          {title}
+                        </div>
+                        <div className="w-full opacity-70 overflow-hidden">
+                          <MarkdownRenderer content={description} />
+                        </div>
+                      </>
+                    )}
                   </div>
 
                   <div className="absolute -bottom-14 left-1/2 -translate-x-1/2 z-60 opacity-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 translate-y-2 transition-all duration-300 pointer-events-none group-focus-within:pointer-events-auto">

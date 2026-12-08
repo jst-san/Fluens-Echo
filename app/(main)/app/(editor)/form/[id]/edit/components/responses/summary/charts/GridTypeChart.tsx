@@ -1,3 +1,4 @@
+import MarkdownRenderer from "@/app/components/ui/MarkdownRenderer";
 import { Question, QuestionGrid, SubmissionQuestion } from "@/types/form";
 import { useMemo, useState } from "react";
 import { LuCheck, LuChevronDown, LuChevronRight } from "react-icons/lu";
@@ -62,7 +63,11 @@ export default function GridTypeChart({
               className="p-3 w-full flex justify-between items-center gap-3 text-sm text-left rounded-lg hover:bg-muted-light z-1 relative"
               onClick={() => toggleOpened(i.id)}
             >
-              <div className="flex items-center">{i.title}</div>
+              <div className="flex items-center">
+                <div className="grid w-full">
+                  <MarkdownRenderer content={i.title} />
+                </div>
+              </div>
               <div>
                 <LuChevronRight
                   className={`${opened.includes(i.id) && "rotate-90"} transition-transform`}
@@ -83,7 +88,9 @@ export default function GridTypeChart({
                           size={16}
                         />
                       )}
-                      {c.title}
+                      <div className="grid w-full">
+                        <MarkdownRenderer content={c.title} />
+                      </div>
                     </div>
                     <div>{c.total}</div>
                   </div>

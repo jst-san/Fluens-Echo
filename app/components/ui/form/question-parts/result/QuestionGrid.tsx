@@ -1,6 +1,7 @@
 import { CheckInput } from "@/app/components/ui/inputs";
 import { FormSettings, SubmissionQuestion } from "@/types/form";
 import { LuCheck } from "react-icons/lu";
+import MarkdownRenderer from "../../../MarkdownRenderer";
 
 export default function QuestionGrid({
   q,
@@ -24,7 +25,11 @@ export default function QuestionGrid({
                   key={c.id}
                   className="p-3 min-w-16 text-center font-normal focus-within:bg-muted-light"
                 >
-                  <span className="w-max line-clamp-1">{c.title}</span>
+                  <span className="w-max line-clamp-1">
+                    <div className="w-full grid">
+                      <MarkdownRenderer content={c.title} />
+                    </div>
+                  </span>
                 </th>
               ))}
             </tr>
@@ -47,7 +52,9 @@ export default function QuestionGrid({
                             size={16}
                           />
                         )}
-                        {r.title}
+                        <div className="w-full grid">
+                          <MarkdownRenderer content={r.title} />
+                        </div>
                       </span>
                     </div>
                   </td>

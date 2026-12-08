@@ -3,6 +3,7 @@
 import { CheckInput } from "@/app/components/ui/inputs";
 import { useFormSubmissionStore } from "@/stores/form-submission-store";
 import { SubmissionQuestion } from "@/types/form";
+import MarkdownRenderer from "../../../MarkdownRenderer";
 
 export default function QuestionGrid(q: SubmissionQuestion) {
   const { rows, columns } = q.grid;
@@ -20,7 +21,11 @@ export default function QuestionGrid(q: SubmissionQuestion) {
                   key={c.id}
                   className="p-3 min-w-16 text-center font-normal focus-within:bg-muted-light"
                 >
-                  <span className="w-max line-clamp-1">{c.title}</span>
+                  <span className="w-max line-clamp-1">
+                    <div className="w-full grid">
+                      <MarkdownRenderer content={c.title} />
+                    </div>
+                  </span>
                 </th>
               ))}
             </tr>
@@ -31,7 +36,9 @@ export default function QuestionGrid(q: SubmissionQuestion) {
               <tr key={r.id} className="divide-x divide-border">
                 <td className="sticky left-0 z-10 max-w-1/2 bg-foreground focus-within:bg-muted-light">
                   <div className="min-h-12 p-3 flex items-center">
-                    {r.title}
+                    <div className="w-full grid">
+                      <MarkdownRenderer content={r.title} />
+                    </div>
                   </div>
                 </td>
 

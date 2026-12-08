@@ -1,3 +1,4 @@
+import MarkdownRenderer from "@/app/components/ui/MarkdownRenderer";
 import { Question, SubmissionQuestion } from "@/types/form";
 import { useMemo } from "react";
 import { LuCheck } from "react-icons/lu";
@@ -50,7 +51,9 @@ export default function OptionsTypeChart({
                   <LuCheck className="text-green-500" size={12} />
                 </div>
               )}
-              {i.option}
+              <div className="grid w-full">
+                <MarkdownRenderer content={i.option} />
+              </div>
             </div>
             <div>{i.total}</div>
           </div>

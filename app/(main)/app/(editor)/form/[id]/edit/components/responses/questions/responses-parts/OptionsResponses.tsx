@@ -1,4 +1,5 @@
 import { NumberInput } from "@/app/components/ui/inputs";
+import MarkdownRenderer from "@/app/components/ui/MarkdownRenderer";
 import { Question, SubmissionQuestion } from "@/types/form";
 import { useState } from "react";
 import { LuCheck } from "react-icons/lu";
@@ -12,7 +13,10 @@ export default function OptionsResponses({
 }) {
   const answers = sq?.map((i, idx) => {
     let isCorrect = false;
-    if (i.correctAnswers?.length && i.correctAnswers?.length === i.answers.length) {
+    if (
+      i.correctAnswers?.length &&
+      i.correctAnswers?.length === i.answers.length
+    ) {
       const sortedCorrectAnswers = i.correctAnswers.sort();
       const sortedAnswers = i.answers.sort();
       if (sortedCorrectAnswers.every((ca, idx) => ca === sortedAnswers[idx]))
@@ -47,7 +51,9 @@ export default function OptionsResponses({
                 size={16}
               />
             )}
-            {a.options}
+            <div className="grid">
+              <MarkdownRenderer content={a.options} />
+            </div>
           </div>
         </div>
       ))}

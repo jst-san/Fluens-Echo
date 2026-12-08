@@ -12,6 +12,7 @@ import { SupabaseAuthError } from "@/lib/supabase-auth-error";
 import { allowScroll, preventScroll } from "@/helpers/dom";
 import { ErrorModal } from "./components/modals";
 import AlertModal from "@/app/components/ui/AlertModal";
+import MarkdownRenderer from "@/app/components/ui/MarkdownRenderer";
 
 export default function SubmissionPage() {
   const router = useRouter();
@@ -52,7 +53,7 @@ export default function SubmissionPage() {
           message: "Terjadi kesalahan, coba lagi.",
           code: "UNKNOWN_ERROR",
         });
-        setStatus("error")
+        setStatus("error");
       }
     })();
   }, [token]);
@@ -93,26 +94,26 @@ export default function SubmissionPage() {
     }
   };
 
-  
-    if (initError) {
-      return AlertModal({ message: initError.message });
-    }
+  if (initError) {
+    return AlertModal({ message: initError.message });
+  }
 
   return form ? (
     <div className="min-h-screen pb-24">
       <div className="md:px-8 pt-12">
         <div className="max-w-3xl mx-auto space-y-8">
           {status === "sent" ? (
-            <div className="relative bg-foreground rounded-4xl p-12 overflow-hidden border border-border shadow-2xl flex flex-col items-center text-center mt-12">
+            <div className="relative w-full max-w-md justify-self-center bg-foreground rounded-4xl p-12 overflow-hidden border border-border shadow-lg flex flex-col items-center text-center mt-12">
               <div className="w-20 h-20 bg-green-100 text-green-500 rounded-full flex items-center justify-center mb-6">
                 <LuCheck size={40} strokeWidth={4} />
               </div>
-              <h2 className="text-3xl font-bold mb-2">{form?.title}</h2>
-              <p className="text-muted-darker mb-8">{form?.description}</p>
 
-              <div className="inline-flex items-center gap-2 h-9 px-5 rounded-full bg-green-50 border border-green-100 text-green-600 font-semibold mb-8">
-                Respon terkirim
-              </div>
+              <h1 className="w-full text-3xl md:text-4xl font-bold tracking-tight mb-4">
+                {form.title}
+              </h1>
+              <p className="w-full opacity-70 overflow-hidden">
+                <MarkdownRenderer content={form.description} />
+              </p>
 
               <div className="w-full space-y-3">
                 {status === "sent" && result && (
@@ -132,7 +133,7 @@ export default function SubmissionPage() {
               </div>
             </div>
           ) : (
-            <div className="space-y-6 whitespace-pre-line" spellCheck={false}>
+            <div className="space-y-6" spellCheck={false}>
               <div className="relative bg-foreground rounded-4xl p-10 overflow-hidden border border-border">
                 <div className="absolute -top-30 -right-30 w-60 h-60 rounded-full bg-[radial-gradient(circle,rgba(22,139,255,0.15),transparent)]"></div>
                 <div className="relative z-10">
@@ -147,7 +148,7 @@ export default function SubmissionPage() {
 
               <div className="space-y-6">
                 {form.submissionQuestions.map((q, qi) => (
-                  <SubmissionQuestion key={q.id} q={q} qi={qi}  />
+                  <SubmissionQuestion key={q.id} q={q} qi={qi} />
                 ))}
               </div>
 
@@ -163,17 +164,17 @@ export default function SubmissionPage() {
           )}
         </div>
       </div>
-            {error && (
-              <ErrorModal
-                message={error.message}
-                code={error.code}
-                close={() => {
-                  setError(null);
-                  setStatus("editing");
-                  allowScroll();
-                }}
-              />
-            )}
+      {error && (
+        <ErrorModal
+          message={error.message}
+          code={error.code}
+          close={() => {
+            setError(null);
+            setStatus("editing");
+            allowScroll();
+          }}
+        />
+      )}
     </div>
   ) : (
     <LoadingForm text="Menyiapkan formulir" />

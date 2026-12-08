@@ -1,93 +1,101 @@
-import { Question, SubmissionQuestion } from "@/types/form";
-import { useEffect, useMemo, useRef, useState, useContext } from "react";
+import { useContext, useState } from "react";
 import { useFormEditorStore } from "@/stores/form-editor-store";
 import { useShallow } from "zustand/react/shallow";
-import { LuCheck } from "react-icons/lu";
 import OptionsTypeChart from "./charts/OptionsTypeChart";
 import GridTypeChart from "./charts/GridTypeChart";
 import TextTypeChart from "./charts/TextTypeChart";
 import { ResponsesContext } from "../../ResponsesSection";
-import QuestionItem from "./SummaryQuestions";
+import MarkdownRenderer from "@/app/components/ui/MarkdownRenderer";
+
+const PREVIEW_LIMIT = 100;
+
+const getPreviewMarkdown = (text: string, maxLength = PREVIEW_LIMIT) => {
+  if (!text || text.length <= maxLength) return text;
+  const truncated = text.slice(0, maxLength).replace(/\s+\S*$/, "");
+  return `${truncated}...`;
+};
 
 export default function SummaryQuestions() {
-  const questions = useFormEditorStore((s) => s.form.questions);
-  const questionIds = questions.map((q) => q.id);
+  const questionIds = useFormEditorStore(
+    useShallow((s) => s.form.questions.map((q) => q.id)),
+  );
+
+  return (
+    <>
+      {questionIds.map((qId) => (
+        <SummaryQuestionCard key={qId} qId={qId} />
+      ))}
+    </>
+  );
+}
+
+function SummaryQuestionCard({ qId }: { qId: string }) {
   const responses = useContext(ResponsesContext);
+  const { question, isQuiz } = useFormEditorStore(
+    useShallow((s) => ({
+      question: s.form.questions.find((q) => q.id === qId),
+      isQuiz: s.form.settings.isQuiz,
+    })),
+  );
 
-  return questionIds.map((qId) => {
-    const sq = responses
-      ?.map((r) => r.data.submissionQuestions.find((sq) => sq.id === qId))
-      .filter((sq) => sq !== undefined);
-    const { question, isQuiz } = useFormEditorStore(
-      useShallow((s) => ({
-        question: s.form.questions.find((q) => q.id === qId),
-        isQuiz: s.form.settings.isQuiz,
-      })),
-    );
-    if (!question) return;
-    const titleRef = useRef<HTMLDivElement>(null);
+  const [expanded, setExpanded] = useState(false);
 
-    const [expanded, setExpanded] = useState(false);
-    const [isClamped, setIsClamped] = useState(false);
+  if (!question) return null;
 
-    useEffect(() => {
-      if (!titleRef.current) return;
+  const sq = responses
+    ?.map((r) => r.data.submissionQuestions.find((item) => item.id === qId))
+    .filter((item) => item !== undefined);
 
-      const check = () => {
-        setIsClamped(
-          titleRef.current!.scrollHeight > titleRef.current!.clientHeight,
-        );
-      };
+  const isTruncated = (question.title?.length ?? 0) > PREVIEW_LIMIT;
 
-      check();
-    }, [question.title]);
-
-    return (
-      <div
-        key={question.id}
-        className="bg-foreground border border-border p-8 space-y-6 rounded-3xl"
-      >
-        <div>
-          <div className={`${expanded ? "" : "line-clamp-3"}`} ref={titleRef}>
-            {question.title}
-          </div>
-          {isClamped && (
-            <button
-              className="text-brand"
-              onClick={() => setExpanded(!expanded)}
-            >
-              {expanded ? "Lebih sedikit" : "Lebih banyak"}
-            </button>
-          )}
+  return (
+    <div className="bg-foreground border border-border p-8 space-y-6 rounded-3xl min-w-0">
+      <div className="w-full min-w-0">
+        <div className="w-full min-w-0 overflow-hidden">
+          <MarkdownRenderer
+            content={
+              expanded || !isTruncated
+                ? question.title
+                : getPreviewMarkdown(question.title, PREVIEW_LIMIT)
+            }
+          />
         </div>
 
-        <>
-          {["radio", "checkbox", "select"].includes(question.type) && (
-            <OptionsTypeChart
-              options={question.options}
-              correctAnswers={question.correctAnswers}
-              sq={sq}
-              isQuiz={isQuiz}
-            />
-          )}
-          {question.type === "text" && (
-            <TextTypeChart
-              correctAnswers={question.correctAnswers}
-              sq={sq}
-              isQuiz={isQuiz}
-            />
-          )}
-          {["grid-radio", "grid-checkbox"].includes(question.type) && (
-            <GridTypeChart
-              rows={question.grid.rows}
-              cols={question.grid.columns}
-              correctAnswers={question.correctAnswers}
-              sq={sq}
-              isQuiz={isQuiz}
-            />
-          )}
-        </>
+        {isTruncated && (
+          <button
+            type="button"
+            className="text-brand mt-2 text-sm font-medium"
+            onClick={() => setExpanded((prev) => !prev)}
+          >
+            {expanded ? "Lebih sedikit" : "Lebih banyak"}
+          </button>
+        )}
       </div>
-    );
-  });
+
+      {["radio", "checkbox", "select"].includes(question.type) && (
+        <OptionsTypeChart
+          options={question.options}
+          correctAnswers={question.correctAnswers}
+          sq={sq}
+          isQuiz={isQuiz}
+        />
+      )}
+      {question.type === "text" && (
+        <TextTypeChart
+          correctAnswers={question.correctAnswers}
+          sq={sq}
+          isQuiz={isQuiz}
+        />
+      )}
+      {["grid-radio", "grid-checkbox"].includes(question.type) && (
+        <GridTypeChart
+          rows={question.grid.rows}
+          cols={question.grid.columns}
+          correctAnswers={question.correctAnswers}
+          sq={sq}
+          isQuiz={isQuiz}
+        />
+      )}
+    </div>
+  );
 }

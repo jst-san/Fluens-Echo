@@ -2,6 +2,7 @@ import { CheckInput } from "@/app/components/ui/inputs";
 import { FormSettings, SubmissionQuestion } from "@/types/form";
 import { LuCheck, LuChevronDown, LuX } from "react-icons/lu";
 import OptionLabel from "@/app/components/ui/form/OptionLabel";
+import MarkdownRenderer from "../../../MarkdownRenderer";
 
 export default function QuestionOptions({
   q,
@@ -41,18 +42,20 @@ export default function QuestionOptions({
                 />
 
                 <span className="flex-1 text-sm outline-none resize-none">
-                  {o.title}
+                  <div className="w-full grid">
+                    <MarkdownRenderer content={o.title} />
+                  </div>
                 </span>
 
                 {isQuiz && (
                   <>
                     {allowSeeWrongAnswers && isWrong && (
-                      <span className="absolute right-3 flex items-center justify-center w-6 h-6 rounded-full bg-red-100 text-red-600">
+                      <span className="flex items-center justify-center w-6 h-6 rounded-full bg-red-100 text-red-600">
                         <LuX strokeWidth={3} size={14} />
                       </span>
                     )}
                     {allowSeeCorrectAnswers && isCorrect && (
-                      <span className="absolute right-3 flex items-center justify-center w-6 h-6 rounded-full bg-green-100 text-green-600">
+                      <span className="flex items-center justify-center w-6 h-6 rounded-full bg-green-100 text-green-600">
                         <LuCheck strokeWidth={3} size={13} />
                       </span>
                     )}
